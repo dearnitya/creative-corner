@@ -6,7 +6,6 @@
 <title>Nitya's Creative Corner</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="https://accounts.google.com/gsi/client" async defer></script>
 <style>
   :root{
     --blush:#FFEFF8;
@@ -61,7 +60,51 @@
   #settings .status{ font-size:12px; font-weight:600; }
   #settings .status.ok{ color:#5C8A6E; }
   #settings .status.off{ color:var(--ink-soft); }
-  #google-connect-btn{ border:none; background:var(--mauve-deep); color:var(--cream); padding:8px 16px; border-radius:10px; font-weight:600; cursor:pointer; }
+
+
+  /* ---- word of the day ---- */
+  .wotd-body{ flex:1; display:flex; flex-direction:column; justify-content:center; gap:6px; padding:6px 2px; }
+  .wotd-word{ font-family:'Fraunces'; font-style:italic; font-size:32px; line-height:1.1; overflow-wrap:anywhere; }
+  .wotd-pos{ font-size:11px; letter-spacing:0.08em; text-transform:uppercase; opacity:0.75; }
+  .wotd-def{ font-size:13.5px; line-height:1.55; opacity:0.95; margin-top:4px; }
+  .wotd-ph{ font-size:12.5px; opacity:0.7; margin-top:-2px; }
+  .wotd-ex{ font-size:12px; font-style:italic; opacity:0.7; line-height:1.5; margin-top:2px; }
+  .wotd-origin{ font-size:12px; line-height:1.55; opacity:0.85; margin-top:8px; padding-top:8px; border-top:1px dashed rgba(255,247,251,0.25); }
+  .wotd-origin b{ display:block; font-size:10px; letter-spacing:0.1em; text-transform:uppercase; opacity:0.7; margin-bottom:2px; font-weight:600; }
+  .wotd-foot{ display:flex; justify-content:space-between; align-items:center; margin-top:8px; flex:none; }
+  .wotd-date{ font-size:11px; opacity:0.6; }
+  .wotd-actions button{ border:none; background:rgba(255,247,251,0.18); color:var(--cream); width:26px; height:26px; border-radius:50%; cursor:pointer; font-size:13px; margin-left:4px; transition:transform .2s ease, background .15s ease; }
+  .wotd-actions button:hover{ background:rgba(255,247,251,0.3); }
+  #wotd-new:active{ transform:rotate(180deg); }
+
+  /* ---- moon ---- */
+  .moon-row{ display:flex; align-items:center; gap:14px; padding:2px 4px 0; }
+  #moon-svg{ flex:none; filter:drop-shadow(0 0 7px rgba(255,241,201,0.45)); }
+  .moon-dark{ fill:rgba(255,247,251,0.12); stroke:rgba(255,247,251,0.28); stroke-width:1; }
+  .moon-lit{ fill:#fff1c9; }
+  .moon-info{ min-width:0; }
+  .moon-name{ font-family:'Fraunces'; font-style:italic; font-size:17px; line-height:1.2; }
+  .moon-illum{ font-size:12px; opacity:0.85; margin-top:2px; }
+  .moon-next{ font-size:11px; opacity:0.65; margin-top:5px; line-height:1.45; }
+
+  /* ---- bunny ---- */
+  .bunny-stage{ position:relative; display:flex; justify-content:center; padding-top:4px; }
+  .bunny-wrap{ cursor:pointer; display:inline-block; transform-origin:50% 100%; -webkit-tap-highlight-color:transparent; }
+  .bunny-svg{ display:block; transform-origin:50% 95%; overflow:visible; }
+  .bunny-hint{ text-align:center; font-size:11px; opacity:0.6; margin-top:2px; }
+  .bunny-svg .ear{ transform-box:fill-box; transform-origin:50% 100%; animation:earTwitch 6s ease-in-out infinite; }
+  .bunny-svg .ear-r{ animation-delay:.25s; }
+  .bunny-svg .eyes{ transform-box:fill-box; transform-origin:50% 50%; animation:bunnyBlink 5s infinite; }
+  .bunny-wrap:hover .bunny-svg{ animation:bunnyWiggle .7s ease-in-out; }
+  .bunny-wrap:hover .ear{ animation:earWiggle .45s ease-in-out 2; }
+  .bunny-wrap.hop{ animation:bunnyHop .55s cubic-bezier(.3,.7,.4,1); }
+  .bunny-heart{ position:absolute; pointer-events:none; color:#f7b9cd; font-size:16px; animation:heartFloat 1s ease-out forwards; }
+  @keyframes bunnyWiggle{ 0%{transform:rotate(0) scale(1,1);} 15%{transform:rotate(-7deg) scale(1.03,.97);} 35%{transform:rotate(6deg) scale(.98,1.03);} 55%{transform:rotate(-4deg);} 75%{transform:rotate(3deg);} 100%{transform:rotate(0) scale(1,1);} }
+  @keyframes bunnyHop{ 0%{transform:translateY(0) scale(1,1);} 20%{transform:translateY(0) scale(1.08,.88);} 50%{transform:translateY(-22px) scale(.94,1.08);} 80%{transform:translateY(0) scale(1.06,.92);} 100%{transform:translateY(0) scale(1,1);} }
+  @keyframes earTwitch{ 0%,88%,100%{transform:rotate(0);} 91%{transform:rotate(-6deg);} 94%{transform:rotate(4deg);} 97%{transform:rotate(-2deg);} }
+  @keyframes earWiggle{ 0%,100%{transform:rotate(0);} 30%{transform:rotate(-10deg);} 70%{transform:rotate(8deg);} }
+  @keyframes bunnyBlink{ 0%,92%,100%{transform:scaleY(1);} 95%{transform:scaleY(.1);} }
+  @keyframes heartFloat{ 0%{opacity:0; transform:translateY(0) scale(.6);} 20%{opacity:1;} 100%{opacity:0; transform:translateY(-46px) scale(1.2);} }
 
   /* ---- grid layout ---- */
   .board{
@@ -132,9 +175,9 @@
   #spotify-embed iframe{ width:100%; border:none; border-radius:12px; }
   .spotify-empty-msg{ font-size:12px; opacity:0.85; line-height:1.5; }
 
-  .now-playing{ display:flex; gap:10px; align-items:center; }
-  .np-art{ width:56px; height:56px; border-radius:10px; object-fit:cover; flex:none; background:rgba(255,247,251,0.2); }
-  .np-info{ flex:1; min-width:0; }
+  .now-playing{ display:flex; gap:12px; align-items:center; padding:0 6px; }
+  .np-art{ width:44px; height:44px; border-radius:9px; object-fit:cover; flex:none; background:rgba(255,247,251,0.2); }
+  .np-info{ flex:1; min-width:0; max-width:150px; }
   .np-title{ font-family:'Fraunces'; font-style:italic; font-size:15px; white-space:nowrap; overflow:hidden; display:flex; }
   .np-artist{ font-size:11.5px; opacity:0.85; white-space:nowrap; overflow:hidden; display:flex; margin-top:2px; }
   .np-title .mq-a, .np-title .mq-b, .np-artist .mq-a, .np-artist .mq-b{ flex:none; }
@@ -335,18 +378,7 @@
 
 <div id="settings">
   <h3>connections & settings</h3>
-  <div class="row">
-    <input id="client-id-input" type="text" placeholder="Google OAuth Client ID (from Google Cloud Console)">
-    <button class="save" id="client-id-save">save</button>
-    <span class="status off" id="client-id-status">not set</span>
-  </div>
-  <div class="hint">This powers the real Google Tasks + Calendar widgets, including adding tasks right from the dashboard. You'll need to create a free Google Cloud project and paste your Client ID here — ask for the step-by-step if you haven't done this part yet. If you connected before this update, hit "connect google account" again to grant the new add-task permission.</div>
-  <div class="row">
-    <button id="google-connect-btn">connect google account</button>
-    <span class="status off" id="google-connect-status">not connected</span>
-  </div>
-
-  <h3 style="margin-top:18px;">spotify</h3>
+  <h3>spotify</h3>
   <div class="row">
     <input id="spotify-client-id-input" type="text" placeholder="Spotify Client ID">
     <button class="save" id="spotify-client-id-save">save</button>
@@ -394,12 +426,49 @@
       </div>
     </div>
 
-    <div class="card growcard" id="todo-card">
+    <div class="card growcard" id="wotd-card">
       <div class="sprockets"><span></span><span></span><span></span><span></span><span></span><span></span></div>
-      <div class="label-pill">google tasks</div>
-      <div id="todo-body" style="flex:1; display:flex; flex-direction:column;">
-        <div class="connect-msg">Connect your Google account (⚙ top right) to see your real task list here.</div>
+      <div class="label-pill">word of the day</div>
+      <div class="wotd-body">
+        <div class="wotd-word" id="wotd-word">…</div>
+        <div class="wotd-ph" id="wotd-ph"></div>
+        <div class="wotd-pos" id="wotd-pos"></div>
+        <div class="wotd-def" id="wotd-def"></div>
+        <div class="wotd-ex" id="wotd-ex"></div>
+        <div class="wotd-origin" id="wotd-origin" hidden><b>origin</b><span id="wotd-origin-text"></span></div>
       </div>
+      <div class="wotd-foot">
+        <span class="wotd-date" id="wotd-date"></span>
+        <span class="wotd-actions">
+          <button id="wotd-audio" title="hear it" hidden>🔊</button>
+          <button id="wotd-new" title="get a different word">↻</button>
+        </span>
+      </div>
+    </div>
+
+    <div class="card bunny-card">
+      <div class="sprockets"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="label-pill">bunny</div>
+      <div class="bunny-stage" id="bunny-stage">
+        <div class="bunny-wrap" id="bunny-wrap">
+          <svg class="bunny-svg" viewBox="0 0 120 112" width="132" height="123" aria-label="a very cute bunny">
+            <ellipse cx="60" cy="108" rx="32" ry="4" fill="rgba(0,0,0,0.12)"></ellipse>
+            <g class="ear ear-l"><ellipse cx="42" cy="28" rx="11" ry="27" transform="rotate(-10 42 28)" fill="#fff7fb"></ellipse><ellipse cx="42" cy="30" rx="5.5" ry="19" transform="rotate(-10 42 30)" fill="#f7b9cd"></ellipse></g>
+            <g class="ear ear-r"><ellipse cx="78" cy="28" rx="11" ry="27" transform="rotate(10 78 28)" fill="#fff7fb"></ellipse><ellipse cx="78" cy="30" rx="5.5" ry="19" transform="rotate(10 78 30)" fill="#f7b9cd"></ellipse></g>
+            <ellipse cx="60" cy="88" rx="31" ry="21" fill="#fff7fb"></ellipse>
+            <circle cx="94" cy="92" r="8" fill="#ffffff"></circle>
+            <ellipse cx="47" cy="104" rx="8" ry="5" fill="#fff7fb"></ellipse>
+            <ellipse cx="73" cy="104" rx="8" ry="5" fill="#fff7fb"></ellipse>
+            <ellipse cx="60" cy="62" rx="31" ry="26" fill="#fff7fb"></ellipse>
+            <g class="eyes"><circle cx="48" cy="60" r="3.6" fill="#4a3f45"></circle><circle cx="72" cy="60" r="3.6" fill="#4a3f45"></circle><circle cx="49.2" cy="58.7" r="1.1" fill="#fff"></circle><circle cx="73.2" cy="58.7" r="1.1" fill="#fff"></circle></g>
+            <ellipse cx="38" cy="69" rx="6.5" ry="3.8" fill="#f5a9c0" opacity="0.75"></ellipse>
+            <ellipse cx="82" cy="69" rx="6.5" ry="3.8" fill="#f5a9c0" opacity="0.75"></ellipse>
+            <ellipse cx="60" cy="66" rx="2.8" ry="2.1" fill="#e88aa8"></ellipse>
+            <path d="M60 68 q-3 4.5 -6.5 1.2 M60 68 q3 4.5 6.5 1.2" stroke="#b9788f" stroke-width="1.4" fill="none" stroke-linecap="round"></path>
+          </svg>
+        </div>
+      </div>
+      <div class="bunny-hint">pat me ♡</div>
     </div>
   </div>
 
@@ -440,7 +509,24 @@
         </div>
       </div>
     </div>
-  </div>
+  
+    <div class="card moon-card">
+      <div class="sprockets"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="label-pill">moon</div>
+      <div class="moon-row">
+        <svg id="moon-svg" viewBox="0 0 64 64" width="68" height="68" aria-hidden="true">
+          <circle cx="32" cy="32" r="28" class="moon-dark"></circle>
+          <path id="moon-lit" class="moon-lit" d=""></path>
+        </svg>
+        <div class="moon-info">
+          <div class="moon-name" id="moon-name"></div>
+          <div class="moon-illum" id="moon-illum"></div>
+          <div class="moon-next" id="moon-next"></div>
+        </div>
+      </div>
+    </div>
+
+</div>
 
   <!-- COLUMN 3: icon shortcuts grid, fills the full column now -->
   <div class="icons-zone" id="icons-zone"></div>
@@ -498,20 +584,6 @@ tick(); setInterval(tick, 10000);
 /* ================= SETTINGS PANEL ================= */
 document.getElementById('gear-btn').addEventListener('click', ()=>{
   document.getElementById('settings').classList.toggle('open');
-});
-const clientIdInput = document.getElementById('client-id-input');
-const clientIdStatus = document.getElementById('client-id-status');
-function refreshClientIdStatus(){
-  const id = localStorage.getItem('ph_client_id');
-  if(id){ clientIdInput.value = id; clientIdStatus.textContent='saved'; clientIdStatus.className='status ok'; }
-}
-refreshClientIdStatus();
-document.getElementById('client-id-save').addEventListener('click', ()=>{
-  const v = clientIdInput.value.trim();
-  if(!v) return;
-  localStorage.setItem('ph_client_id', v);
-  refreshClientIdStatus();
-  initGoogle();
 });
 
 /* ================= WEATHER (Open-Meteo, no key needed) ================= */
@@ -842,11 +914,10 @@ function refreshMarquee(key){
   el.value = localStorage.getItem('ph_'+key) || '';
   el.addEventListener('input', ()=>{
     localStorage.setItem('ph_'+key, el.value);
-    rollIn(el);
     refreshMarquee(key);
   });
   el.addEventListener('focus', ()=> refreshMarquee(key));
-  el.addEventListener('blur', ()=> refreshMarquee(key));
+  el.addEventListener('blur', ()=>{ refreshMarquee(key); if(el.value.trim()) rollIn(el); });
 });
 window.addEventListener('load', ()=> ['reading','watching','doing'].forEach(refreshMarquee));
 window.addEventListener('resize', ()=>{
@@ -990,197 +1061,192 @@ document.getElementById('notes-form').addEventListener('submit', e=>{
 });
 renderNotes();
 
-/* ================= GOOGLE OAUTH: TASKS + CALENDAR ================= */
-let googleAccessToken = null;
-let tokenClient = null;
+/* ================= WORD OF THE DAY (fetched from free dictionary APIs, cached per day; built-in list is the offline fallback) ================= */
+const WOTD_WORDS = [["sonder", "n.", "the realization that every passerby has a life as vivid and complex as your own"], ["petrichor", "n.", "the earthy, pleasant smell of rain falling on dry ground"], ["ephemeral", "adj.", "lasting for only a very short time"], ["serendipity", "n.", "finding something lovely by happy accident"], ["luminous", "adj.", "giving off a soft, glowing light"], ["halcyon", "adj.", "calm and golden, like peaceful days gone by"], ["solace", "n.", "comfort in a time of sadness or worry"], ["ineffable", "adj.", "too great or beautiful to be put into words"], ["eunoia", "n.", "beautiful thinking; a state of goodwill toward others"], ["mellifluous", "adj.", "sweet and smooth to hear, like honey"], ["liminal", "adj.", "sitting at a threshold; in between two states"], ["vellichor", "n.", "the strange wistfulness of a used bookshop"], ["limerence", "n.", "the dizzy, all-consuming state of infatuation"], ["effervescent", "adj.", "bubbly, lively, and full of sparkle"], ["gossamer", "n.", "something extremely light, thin, and delicate"], ["nebulous", "adj.", "hazy, vague, and not clearly defined"], ["wanderlust", "n.", "a strong, restless urge to travel and explore"], ["reverie", "n.", "a dreamy state of being lost in pleasant thoughts"], ["ethereal", "adj.", "delicate and light, almost too perfect for this world"], ["pluviophile", "n.", "a lover of rain; someone who finds peace on rainy days"], ["komorebi", "n.", "sunlight filtering through the leaves of trees"], ["hygge", "n.", "a cozy, comforting feeling of warmth and togetherness"], ["saudade", "n.", "a deep, bittersweet longing for something loved and lost"], ["tsundoku", "n.", "buying books and letting them pile up unread"], ["meraki", "n.", "doing something with soul, creativity, and love"], ["iridescent", "adj.", "showing shimmering colors that shift as you move"], ["lilt", "n.", "a light, rhythmic rise and fall in a voice or tune"], ["cadence", "n.", "the gentle rhythm or flow of sound or speech"], ["susurrus", "n.", "a soft whispering or rustling sound"], ["evanescent", "adj.", "quickly fading from sight or memory"], ["resplendent", "adj.", "shining brilliantly; splendid to look at"], ["labyrinthine", "adj.", "twisting and complicated, like a maze"], ["ubiquitous", "adj.", "seeming to be everywhere at once"], ["ambivalent", "adj.", "having mixed feelings about something"], ["laconic", "adj.", "using very few words"], ["perspicacious", "adj.", "quick to notice and understand things"], ["sanguine", "adj.", "hopeful and optimistic, even in tough moments"], ["ebullient", "adj.", "overflowing with cheerful energy"], ["equanimity", "n.", "calmness and composure under pressure"], ["magnanimous", "adj.", "generous and forgiving, especially toward others"], ["tenacious", "adj.", "holding on firmly; refusing to give up"], ["serene", "adj.", "calm, peaceful, and untroubled"], ["quixotic", "adj.", "idealistic and dreamy in an impractical way"], ["verdant", "adj.", "lush and green with growing plants"], ["zephyr", "n.", "a soft, gentle breeze"], ["apricity", "n.", "the warmth of the sun in winter"], ["hiraeth", "n.", "a homesickness for a place you can't return to"], ["bibliophile", "n.", "a person who loves books"], ["melancholy", "n.", "a gentle, thoughtful sadness"], ["cacophony", "n.", "a harsh mix of loud, clashing sounds"], ["juxtapose", "v.", "to place two things side by side to show contrast"], ["pellucid", "adj.", "transparent and crystal clear"], ["diaphanous", "adj.", "light, sheer, and almost see-through"], ["sublime", "adj.", "so beautiful or grand that it inspires awe"], ["idyllic", "adj.", "peaceful, picturesque, and perfect"], ["epiphany", "n.", "a sudden, striking moment of understanding"], ["catharsis", "n.", "emotional release that leaves you feeling lighter"], ["clandestine", "adj.", "kept secret, often because it is sneaky"], ["effulgent", "adj.", "radiantly shining"], ["lackadaisical", "adj.", "lacking energy or enthusiasm; relaxed to the point of lazy"], ["sagacious", "adj.", "wise and good at judging things"], ["panacea", "n.", "a remedy for all problems"], ["aplomb", "n.", "calm confidence in a tricky situation"], ["bucolic", "adj.", "relating to the pleasant countryside"], ["ephemera", "n.", "things enjoyed or collected for only a short time"], ["felicity", "n.", "intense, graceful happiness"], ["gregarious", "adj.", "fond of company; sociable"], ["incandescent", "adj.", "glowing with heat or intense feeling"], ["jubilant", "adj.", "filled with joyful triumph"], ["kismet", "n.", "fate; things happening as they're meant to"], ["luminary", "n.", "a person who inspires others, like a bright star"], ["mercurial", "adj.", "quick-changing in mood, like quicksilver"], ["nostos", "n.", "the longing to return home"], ["oneiric", "adj.", "relating to dreams"], ["panoply", "n.", "an impressive, splendid collection of things"], ["quiescent", "adj.", "quietly still, at rest"], ["redolent", "adj.", "strongly suggesting or smelling of something"], ["scintilla", "n.", "a tiny spark or trace of something"], ["talisman", "n.", "an object believed to bring luck or protection"], ["umbra", "n.", "the darkest part of a shadow"], ["vernal", "adj.", "relating to spring"], ["whimsical", "adj.", "playfully quaint, fanciful, and charming"], ["xenial", "adj.", "relating to hospitality toward guests"], ["yearn", "v.", "to feel a deep, tender longing"], ["zenith", "n.", "the highest point; the peak of something"], ["amaranthine", "adj.", "everlasting, never fading"], ["brume", "n.", "mist or fog"], ["chrysalis", "n.", "the quiet stage before a big transformation"], ["dulcet", "adj.", "sweet and soothing to the ear"], ["enigma", "n.", "a puzzling, mysterious person or thing"], ["florid", "adj.", "flushed with color; elaborately decorated"], ["gambol", "v.", "to skip and leap about playfully"], ["harbinger", "n.", "a sign that something is coming"], ["idiosyncrasy", "n.", "a quirky habit that makes someone unique"], ["jovial", "adj.", "cheerful and friendly"], ["languor", "n.", "a pleasant, dreamy tiredness"], ["mirth", "n.", "amusement and laughter"], ["nimbus", "n.", "a glowing cloud or halo surrounding something"], ["opulent", "adj.", "richly luxurious"], ["quintessential", "adj.", "the perfect example of something"], ["rhapsody", "n.", "an enthusiastic, expressive outpouring"], ["solstice", "n.", "the longest or shortest day of the year"], ["twilight", "n.", "the soft glow of the sky after sunset"]];
 
-function saveGoogleToken(resp){
-  const expiresAt = Date.now() + (resp.expires_in*1000) - 60000; // refresh 1 min early
-  localStorage.setItem('ph_token', resp.access_token);
-  localStorage.setItem('ph_token_expiry', String(expiresAt));
-  localStorage.setItem('ph_google_ever_connected', '1');
-}
-function getSavedGoogleToken(){
-  const t = localStorage.getItem('ph_token');
-  const exp = Number(localStorage.getItem('ph_token_expiry') || 0);
-  return (t && exp > Date.now()) ? t : null;
-}
-function markGoogleConnected(){
-  document.getElementById('google-connect-status').textContent = 'connected';
-  document.getElementById('google-connect-status').className = 'status ok';
+const WOTD_KEY = 'ph_wotd';
+function wotdTodayKey(){ const d = new Date(); return d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate(); }
+
+async function wotdFetchJSON(url, ms = 6000){
+  const ctl = new AbortController();
+  const timer = setTimeout(()=> ctl.abort(), ms);
+  try{
+    const r = await fetch(url, { signal: ctl.signal });
+    if(!r.ok) throw new Error('http ' + r.status);
+    return await r.json();
+  } finally { clearTimeout(timer); }
 }
 
-function initGoogle(){
-  const clientId = localStorage.getItem('ph_client_id');
-  if(!clientId || !window.google || !google.accounts) return;
-  tokenClient = google.accounts.oauth2.initTokenClient({
-    client_id: clientId,
-    scope: 'https://www.googleapis.com/auth/tasks https://www.googleapis.com/auth/calendar.readonly',
-    callback: (resp)=>{
-      if(resp.access_token){
-        googleAccessToken = resp.access_token;
-        saveGoogleToken(resp);
-        markGoogleConnected();
-        loadTasks();
-      }
+const WOTD_SEEDS = "defenestrate callipygian sesquipedalian umbrageous bumbershoot borborygmus cattywampus chatoyant discombobulate eleemosynary erinaceous esurient floccinaucinihilipilification fuliginous gobbledygook grandiloquent hebdomadal ineluctable insouciant jejune kerfuffle lachrymose logorrhea lugubrious metempsychosis nefarious nepenthe obstreperous onomatopoeia opprobrium pareidolia pulchritude quotidian recondite sempiternal sibilant somnambulist sonorous stultify susurrus syzygy tintinnabulation ultracrepidarian umbrage vicissitude widdershins xenophile yclept zeitgeist zugzwang abstemious acerbic adumbrate antediluvian apotheosis bellicose bombinate brobdingnagian caliginous chiaroscuro chthonic cognoscenti crepuscular cynosure diaphanous effulgent egregious epistolary equivocate eschew exculpate fastidious flibbertigibbet frisson fulminate gossamer histrionic hubris iconoclast imbroglio inchoate indefatigable insidious juggernaut kaleidoscope lagniappe leviathan loquacious machiavellian malapropism maelstrom mnemonic mondegreen myrmidon nadir nemesis nonpareil obfuscate ostensible palimpsest pandemonium penumbra phantasmagoria plethora pusillanimous quagmire querulous rapscallion schadenfreude sibyl sobriquet solipsism sough spelunker sycophant taciturn tenebrous thaumaturgy vestige vociferous apricity petrichor limerence tmesis hapax ephemeron sonder nyctophilia lollygag skedaddle cacophony pellucid mellifluous".split(" ");
+
+async function wotdRandomWords(n){
+  try{ return await wotdFetchJSON(`https://random-word-api.herokuapp.com/word?number=${n}`); }
+  catch(e){
+    try{ return await wotdFetchJSON(`https://random-word-api.vercel.app/api?words=${n}`); }
+    catch(e2){ return []; }
+  }
+}
+
+async function wotdLookup(word){
+  const data = await wotdFetchJSON('https://api.dictionaryapi.dev/api/v2/entries/en/' + encodeURIComponent(word));
+  const entry = data && data[0];
+  if(!entry) throw new Error('no entry');
+  const meaning = (entry.meanings || []).find(m => m.definitions && m.definitions.length);
+  if(!meaning) throw new Error('no meaning');
+  const def = meaning.definitions[0].definition;
+  if(!def || def.length > 240) throw new Error('definition unsuitable');
+  const exDef = meaning.definitions.find(d => d.example);
+  const ph = entry.phonetic || ((entry.phonetics || []).find(p => p.text) || {}).text || '';
+  const audio = ((entry.phonetics || []).find(p => p.audio) || {}).audio || '';
+  return { word: entry.word || word, pos: meaning.partOfSpeech || '', def, ex: exDef ? exDef.example : '', ph, audio, origin: entry.origin || '' };
+}
+
+function wotdTrimOrigin(t){
+  t = (t || '').replace(/\[[^\]]*\]/g, '').replace(/\s+/g, ' ').trim();
+  if(t.length <= 260) return t;
+  const cut = t.slice(0, 260);
+  const end = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('; '));
+  return (end > 120 ? cut.slice(0, end + 1) : cut.replace(/\s+\S*$/, '') + '…');
+}
+
+// Wiktionary has the best etymologies: find the English "Etymology" section, then read its first paragraphs.
+async function wotdEtymology(word){
+  const base = 'https://en.wiktionary.org/w/api.php?format=json&origin=*&page=' + encodeURIComponent(word);
+  const secs = (await wotdFetchJSON(base + '&action=parse&prop=sections')).parse.sections;
+  const eng = secs.findIndex(x => x.line === 'English' && Number(x.toclevel) === 1);
+  if(eng < 0) throw new Error('no english section');
+  let idx = null;
+  for(let i = eng + 1; i < secs.length; i++){
+    if(Number(secs[i].toclevel) === 1) break;
+    if(/^Etymology/.test(secs[i].line)){ idx = secs[i].index; break; }
+  }
+  if(!idx) throw new Error('no etymology');
+  const html = (await wotdFetchJSON(base + '&action=parse&prop=text&disableeditsection=1&section=' + idx)).parse.text['*'];
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  doc.querySelectorAll('style, sup, .mw-editsection, table').forEach(n => n.remove());
+  const text = [...doc.querySelectorAll('p')].map(p => p.textContent.trim()).filter(Boolean).slice(0, 2).join(' ');
+  if(!text) throw new Error('empty etymology');
+  return wotdTrimOrigin(text);
+}
+
+async function wotdFetchNew(){
+  // Candidate pool: stranger words from my list + random words from the API. No length limit.
+  const seeds = [...WOTD_SEEDS].sort(() => Math.random() - 0.5).slice(0, 8);
+  const randoms = await wotdRandomWords(8);
+  const pool = [...new Set([...seeds, ...randoms.map(w => String(w).toLowerCase())])];
+  const settled = await Promise.allSettled(pool.map(wotdLookup));
+  const found = settled.filter(r => r.status === 'fulfilled').map(r => r.value);
+  if(!found.length) throw new Error('no word found');
+  // Prefer strange: curated oddities and longer words win, with a bit of randomness so it isn't predictable.
+  const score = w => (WOTD_SEEDS.includes(w.word.toLowerCase()) ? 3 : 0) + Math.min(w.word.length, 14) / 7 + (w.origin ? 1 : 0) + Math.random() * 2;
+  found.sort((a, b) => score(b) - score(a));
+  // Take the best few and use the first one that has an origin story.
+  const top = found.slice(0, 3);
+  const withOrigin = await Promise.allSettled(top.map(async w => {
+    const o = await wotdEtymology(w.word).catch(() => wotdTrimOrigin(w.origin));
+    if(!o) throw new Error('no origin');
+    return { ...w, origin: o };
+  }));
+  const good = withOrigin.find(r => r.status === 'fulfilled');
+  return good ? good.value : { ...top[0], origin: wotdTrimOrigin(top[0].origin) };
+}
+
+function wotdFallback(){
+  const now = new Date();
+  const dayNum = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+  const [word, pos, def] = WOTD_WORDS[dayNum % WOTD_WORDS.length];
+  return { word, pos, def, ex:'', ph:'', audio:'', origin:'' };
+}
+
+let wotdAudioUrl = '';
+function showWotd(w){
+  document.getElementById('wotd-word').textContent = w.word;
+  document.getElementById('wotd-ph').textContent = w.ph || '';
+  document.getElementById('wotd-pos').textContent = w.pos || '';
+  document.getElementById('wotd-def').textContent = w.def;
+  document.getElementById('wotd-ex').textContent = w.ex ? '“' + w.ex + '”' : '';
+  const og = document.getElementById('wotd-origin');
+  og.hidden = !w.origin;
+  document.getElementById('wotd-origin-text').textContent = w.origin || '';
+  wotdAudioUrl = w.audio || '';
+  document.getElementById('wotd-audio').hidden = !wotdAudioUrl;
+}
+
+async function loadWotd(force){
+  document.getElementById('wotd-date').textContent = new Date().toLocaleDateString(undefined, { weekday:'long', day:'numeric', month:'long' });
+  if(!force){
+    try{
+      const c = JSON.parse(localStorage.getItem(WOTD_KEY) || 'null');
+      if(c && c.day === wotdTodayKey()){ showWotd(c.word); return; }
+    }catch(e){}
+  }
+  document.getElementById('wotd-def').textContent = 'finding a strange little word…';
+  document.getElementById('wotd-origin').hidden = true;
+  try{
+    const w = await wotdFetchNew();
+    localStorage.setItem(WOTD_KEY, JSON.stringify({ day: wotdTodayKey(), word: w }));
+    showWotd(w);
+  }catch(e){
+    showWotd(wotdFallback()); // offline or API down: show a built-in word, retry next load
+  }
+}
+document.getElementById('wotd-new').addEventListener('click', ()=> loadWotd(true));
+document.getElementById('wotd-audio').addEventListener('click', ()=>{ if(wotdAudioUrl) new Audio(wotdAudioUrl).play().catch(()=>{}); });
+loadWotd(false);
+
+/* ================= MOON PHASE (calculated locally, no API) ================= */
+function renderMoon(){
+  const SYN = 29.530588853;
+  const ref = Date.UTC(2000, 0, 6, 18, 14);
+  const now = new Date();
+  const age = ((((now.getTime() - ref) / 86400000) % SYN) + SYN) % SYN;
+  const p = age / SYN;
+  const k = Math.cos(2 * Math.PI * p);
+  const r = 28, cx = 32, cy = 32, rx = Math.abs(k) * r;
+  const waxing = p < 0.5;
+  const limbSweep = waxing ? 1 : 0;
+  const termSweep = waxing ? (k > 0 ? 0 : 1) : (k > 0 ? 1 : 0);
+  document.getElementById('moon-lit').setAttribute('d',
+    `M ${cx} ${cy - r} A ${r} ${r} 0 0 ${limbSweep} ${cx} ${cy + r} A ${rx.toFixed(2)} ${r} 0 0 ${termSweep} ${cx} ${cy - r} Z`);
+  let name;
+  if(p < 0.03 || p > 0.97) name = 'New Moon';
+  else if(p < 0.22) name = 'Waxing Crescent';
+  else if(p < 0.28) name = 'First Quarter';
+  else if(p < 0.47) name = 'Waxing Gibbous';
+  else if(p < 0.53) name = 'Full Moon';
+  else if(p < 0.72) name = 'Waning Gibbous';
+  else if(p < 0.78) name = 'Last Quarter';
+  else name = 'Waning Crescent';
+  document.getElementById('moon-name').textContent = name;
+  document.getElementById('moon-illum').textContent = Math.round((1 - k) / 2 * 100) + '% lit';
+  const toFull = (0.5 * SYN - age + SYN) % SYN;
+  const toNew = (SYN - age) % SYN;
+  const fmt = d => new Date(now.getTime() + d * 86400000).toLocaleDateString(undefined, { day:'numeric', month:'short' });
+  document.getElementById('moon-next').innerHTML = `full · ${fmt(toFull)}<br>new · ${fmt(toNew)}`;
+}
+renderMoon();
+setInterval(renderMoon, 3600000);
+
+/* ================= BUNNY (wiggles on hover, hops + hearts on click) ================= */
+(function(){
+  const wrap = document.getElementById('bunny-wrap');
+  const stage = document.getElementById('bunny-stage');
+  wrap.addEventListener('click', e=>{
+    wrap.classList.remove('hop'); void wrap.offsetWidth; wrap.classList.add('hop');
+    const box = stage.getBoundingClientRect();
+    for(let i = 0; i < 3; i++){
+      const h = document.createElement('span');
+      h.className = 'bunny-heart';
+      h.textContent = '♡';
+      h.style.left = (e.clientX - box.left + (Math.random() * 40 - 20)) + 'px';
+      h.style.top = (e.clientY - box.top - 10 + (Math.random() * 14 - 7)) + 'px';
+      h.style.animationDelay = (i * 0.09) + 's';
+      stage.appendChild(h);
+      setTimeout(()=> h.remove(), 1300);
     }
   });
-
-  // Reuse a still-valid token from an earlier visit — no reconnect needed.
-  const saved = getSavedGoogleToken();
-  if(saved){
-    googleAccessToken = saved;
-    markGoogleConnected();
-    loadTasks();
-    return;
-  }
-
-  // Token expired but we've connected before — try a silent (no popup) refresh.
-  // This works as long as the person is still signed into that Google account
-  // in this browser and hasn't revoked access.
-  if(localStorage.getItem('ph_google_ever_connected') === '1'){
-    tokenClient.requestAccessToken({ prompt: '' });
-  }
-}
-window.addEventListener('load', ()=> setTimeout(initGoogle, 400));
-
-// While the tab stays open, quietly refresh the token a few minutes before it expires.
-setInterval(()=>{
-  if(!tokenClient || !googleAccessToken) return;
-  const exp = Number(localStorage.getItem('ph_token_expiry') || 0);
-  if(exp - Date.now() < 5*60*1000){
-    tokenClient.requestAccessToken({ prompt: '' });
-  }
-}, 4*60*1000);
-
-document.getElementById('google-connect-btn').addEventListener('click', ()=>{
-  if(!localStorage.getItem('ph_client_id')){
-    alert('Add your Google OAuth Client ID above first, then hit save.');
-    return;
-  }
-  if(!tokenClient) initGoogle();
-  if(tokenClient) tokenClient.requestAccessToken();
-});
-
-async function loadTasks(){
-  const body = document.getElementById('todo-body');
-  body.innerHTML = `
-    <div class="quick-add-row">
-      <input id="new-task-input" type="text" placeholder="add a task…" autocomplete="off">
-      <button id="new-task-add" title="add task">+</button>
-    </div>
-    <div id="todo-list-wrap" style="flex:1; overflow-y:auto;"><div class="agenda-empty">loading…</div></div>
-  `;
-  document.getElementById('new-task-add').addEventListener('click', addTask);
-  document.getElementById('new-task-input').addEventListener('keydown', e=>{
-    if(e.key==='Enter'){ e.preventDefault(); addTask(); }
-  });
-  await refreshTaskList();
-}
-
-async function refreshTaskList(){
-  const listWrap = document.getElementById('todo-list-wrap');
-  if(!listWrap) return;
-  try{
-    const r = await fetch('https://tasks.googleapis.com/tasks/v1/lists/@default/tasks?showCompleted=true&maxResults=25', {
-      headers:{ Authorization: 'Bearer ' + googleAccessToken }
-    });
-    const d = await r.json();
-    const items = d.items || [];
-    if(!items.length){ listWrap.innerHTML = `<div class="agenda-empty">no tasks — nice and clear ✦</div>`; return; }
-    listWrap.innerHTML = `<ul class="agenda-list" id="task-list">${items.map(t=>`
-      <li class="task-item ${t.status==='completed'?'done':''}" draggable="true" data-id="${t.id}">
-        <span class="drag-handle">⋮⋮</span>
-        <input type="checkbox" class="task-check" ${t.status==='completed'?'checked':''}>
-        <span class="task-text">${t.title||'(untitled)'}</span>
-        <span class="task-del" title="delete">✕</span>
-      </li>`).join('')}</ul>`;
-    wireTaskInteractions();
-  }catch(e){ listWrap.innerHTML = `<div class="agenda-empty">couldn't load tasks — try reconnecting from ⚙ settings.</div>`; }
-}
-
-function wireTaskInteractions(){
-  const list = document.getElementById('task-list');
-  if(!list) return;
-
-  list.querySelectorAll('.task-check').forEach(cb=>{
-    cb.addEventListener('change', async e=>{
-      const li = e.target.closest('li');
-      const id = li.dataset.id;
-      const done = e.target.checked;
-      li.classList.toggle('done', done);
-      try{
-        const r = await fetch(`https://tasks.googleapis.com/tasks/v1/lists/@default/tasks/${id}`, {
-          method:'PATCH',
-          headers:{ Authorization:'Bearer '+googleAccessToken, 'Content-Type':'application/json' },
-          body: JSON.stringify({ status: done ? 'completed' : 'needsAction' })
-        });
-        if(!r.ok) throw new Error('patch failed');
-      }catch(err){
-        e.target.checked = !done;
-        li.classList.toggle('done', !done);
-      }
-    });
-  });
-
-  list.querySelectorAll('.task-del').forEach(x=>{
-    x.addEventListener('click', async e=>{
-      const li = e.target.closest('li');
-      const id = li.dataset.id;
-      li.style.opacity = '0.4';
-      try{
-        const r = await fetch(`https://tasks.googleapis.com/tasks/v1/lists/@default/tasks/${id}`, {
-          method:'DELETE', headers:{ Authorization:'Bearer '+googleAccessToken }
-        });
-        if(!r.ok) throw new Error('delete failed');
-        li.remove();
-        if(!list.children.length){
-          document.getElementById('todo-list-wrap').innerHTML = `<div class="agenda-empty">no tasks — nice and clear ✦</div>`;
-        }
-      }catch(err){
-        li.style.opacity = '1';
-        alert("Couldn't delete that task — try again.");
-      }
-    });
-  });
-
-  if(list.children.length > 1) wireDragReorder(list, reorderTasksAfterDrop);
-}
-
-async function reorderTasksAfterDrop(list){
-  const ids = [...list.children].map(li=> li.dataset.id);
-  let prev = null;
-  for(const id of ids){
-    try{
-      const url = `https://tasks.googleapis.com/tasks/v1/lists/@default/tasks/${id}/move` + (prev ? `?previous=${prev}` : '');
-      await fetch(url, { method:'POST', headers:{ Authorization:'Bearer '+googleAccessToken } });
-    }catch(e){ /* best effort — order will resync next reload */ }
-    prev = id;
-  }
-}
-
-async function addTask(){
-  const input = document.getElementById('new-task-input');
-  const title = input.value.trim();
-  if(!title || !googleAccessToken) return;
-  input.disabled = true;
-  try{
-    const r = await fetch('https://tasks.googleapis.com/tasks/v1/lists/@default/tasks', {
-      method:'POST',
-      headers:{ Authorization: 'Bearer ' + googleAccessToken, 'Content-Type':'application/json' },
-      body: JSON.stringify({ title })
-    });
-    if(!r.ok) throw new Error('add failed');
-    input.value = '';
-    await refreshTaskList();
-  }catch(e){
-    alert("Couldn't add that task — try reconnecting from ⚙ settings (the add-task permission may need re-granting).");
-  }finally{
-    input.disabled = false;
-    input.focus();
-  }
-}
-
+  wrap.addEventListener('animationend', ev=>{ if(ev.animationName === 'bunnyHop') wrap.classList.remove('hop'); });
+})();
 </script>
 </body>
 </html>
